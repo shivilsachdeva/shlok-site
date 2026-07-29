@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shlok — Strength &amp; Performance Programs</title>
+<title>Coach Shlok Sachdeva, MS, CSCS — Sport Performance Programs</title>
 <meta name="description" content="Downloadable strength &amp; conditioning programs for BJJ, youth athletes, and hockey players — plus custom programming. MS, CSCS, RPR.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#14140F;
@@ -16,27 +16,30 @@
     --ink:#EDEAE0;
     --ink-dim:#A9A896;
     --line:#3A3B30;
-    --brass:#B08D57;
-    --brass-bright:#D3AE73;
+    --accent:#FF6B1A;
+    --accent-bright:#FF8C3D;
     --radius:2px;
+    --font-display:'Bebas Neue', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
     background:var(--bg);
     color:var(--ink);
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font-body);
     font-size:16px;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
   h1,h2,h3{
-    font-family:'Space Grotesk', sans-serif;
+    font-family:var(--font-body);
     font-weight:700;
-    letter-spacing:-0.01em;
+    letter-spacing:-0.02em;
     color:var(--ink);
   }
-  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .mono{ font-family:var(--font-mono); }
   a{ color:inherit; }
   img{max-width:100%; display:block;}
   .wrap{ max-width:1000px; margin:0 auto; padding:0 28px; }
@@ -48,13 +51,85 @@
     html{scroll-behavior:auto;}
   }
 
-  :focus-visible{ outline:2px solid var(--brass-bright); outline-offset:2px; }
+  :focus-visible{ outline:2px solid var(--accent-bright); outline-offset:2px; }
+
+  /* nav */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--bg); border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1000px; margin:0 auto; padding:0 28px; height:64px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .nav-brand{
+    font-family:var(--font-display); font-size:1.4rem; letter-spacing:.04em;
+    text-transform:uppercase; color:var(--ink); text-decoration:none; white-space:nowrap;
+  }
+  .nav-brand .dot{ color:var(--accent); }
+  .nav-links{ display:flex; align-items:center; gap:26px; }
+  .nav-links a{
+    font-family:var(--font-mono); font-size:.72rem; font-weight:500;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--ink-dim);
+    text-decoration:none; transition:color .2s ease; white-space:nowrap;
+  }
+  .nav-links a:hover{ color:var(--accent); }
+
+  /* hero */
+  .hero{
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image:url('hero-bg.jpg');
+    background-size:cover;
+    background-position:center 30%;
+    opacity:.9;
+  }
+  .hero-bg::after{
+    content:''; position:absolute; inset:0;
+    background:
+      linear-gradient(90deg, rgba(20,20,15,.72) 0%, rgba(20,20,15,.4) 55%, rgba(20,20,15,0) 100%),
+      linear-gradient(180deg, rgba(20,20,15,.4) 0%, rgba(20,20,15,0) 40%, rgba(20,20,15,.75) 100%);
+  }
+  .hero-content{ position:relative; z-index:1; }
+  .credentials{
+    display:flex; align-items:center; gap:18px;
+    font-family:var(--font-mono); font-size:.8rem; font-weight:500;
+    color:var(--ink); letter-spacing:.28em; text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .credentials .sep{ color:var(--accent); margin:0 -.06em; }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:clamp(3.5rem, 10vw, 7rem);
+    line-height:.95;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    color:var(--ink);
+    max-width:14ch;
+    margin-bottom:28px;
+  }
+  .hero h1 .accent{ color:var(--accent); }
+  .hero-sub{
+    color:var(--ink-dim);
+    font-size:1.05rem;
+    max-width:44ch;
+    margin-bottom:32px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
 
   .profile-divider{ width:100%; height:44px; display:block; }
   .profile-divider path{ fill:none; stroke:var(--line); stroke-width:1.5; }
-  .profile-divider path.accent{ stroke:var(--brass); stroke-width:2; }
+  .profile-divider path.accent{ stroke:var(--accent); stroke-width:2; }
 
-  /* top bio */
+  /* about */
   .bio{ padding:80px 0 60px; }
   .bio-grid{ display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:center; }
   .photo-frame{
@@ -68,28 +143,21 @@
     width:100%;
     height:100%;
     object-fit:cover;
+    object-position:center;
   }
-  .photo-frame .placeholder{
-    font-family:'IBM Plex Mono', monospace;
+  .photo-frame:empty::after{
+    content:'PHOTO'; font-family:var(--font-mono);
     font-size:.7rem; color:var(--ink-dim); letter-spacing:.1em;
   }
-  .bio-text .eyebrow{
-    font-family:'IBM Plex Mono', monospace; font-size:.75rem; color:var(--brass);
-    letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px;
-  }
-  .bio-text h1{ font-size:clamp(1.7rem, 3.6vw, 2.3rem); margin-bottom:14px; }
+  .bio-text h2{ font-size:clamp(1.5rem, 3vw, 1.9rem); margin-bottom:14px; }
   .bio-text p{ color:var(--ink-dim); max-width:60ch; }
-  .credential-strip{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
-  .pill{
-    font-family:'IBM Plex Mono', monospace; font-size:.7rem;
-    border:1px solid var(--line); border-radius:var(--radius);
-    padding:5px 11px; color:var(--ink-dim); letter-spacing:.03em;
-  }
-
-  section{ padding:60px 0; }
+  .bio-bullets{ list-style:none; padding:0; max-width:60ch; }
+  .bio-bullets li{ color:var(--ink-dim); padding-left:26px; position:relative; margin-bottom:6px; }
+  .bio-bullets li::before{ content:'—'; position:absolute; left:0; color:var(--accent); }
+  section{ padding:60px 0; scroll-margin-top:64px; }
   .section-head{ max-width:60ch; margin-bottom:40px; }
   .section-head .eyebrow{
-    font-family:'IBM Plex Mono', monospace; font-size:.75rem; color:var(--brass);
+    font-family:var(--font-mono); font-size:.75rem; color:var(--accent);
     letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px;
   }
   .section-head h2{ font-size:clamp(1.5rem, 3vw, 1.9rem); }
@@ -98,20 +166,20 @@
   /* products */
   .products-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
   .product-card{ background:var(--bg); padding:30px; display:flex; flex-direction:column; }
-  .product-card .tag{ font-family:'IBM Plex Mono', monospace; font-size:.68rem; color:var(--brass); letter-spacing:.06em; text-transform:uppercase; }
+  .product-card .tag{ font-family:var(--font-mono); font-size:.68rem; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; }
   .product-card h3{ font-size:1.15rem; margin:12px 0 10px; }
   .product-card p{ color:var(--ink-dim); font-size:.9rem; flex-grow:1; }
-  .product-card .price{ font-family:'IBM Plex Mono', monospace; font-size:1.3rem; color:var(--brass-bright); margin:18px 0 14px; }
+  .product-card .price{ font-family:var(--font-mono); font-size:1.3rem; color:var(--accent-bright); margin:18px 0 14px; }
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
     padding:13px 20px; border-radius:var(--radius);
     font-size:.9rem; letter-spacing:.02em; text-decoration:none;
-    font-family:'IBM Plex Sans', sans-serif; font-weight:500;
+    font-family:var(--font-body); font-weight:600;
     transition:transform .15s ease, background .2s ease, border-color .2s ease;
     cursor:pointer;
   }
-  .btn-primary{ background:var(--brass); color:#14140F; border:1px solid var(--brass); }
-  .btn-primary:hover{ transform:translateY(-2px); background:var(--brass-bright); }
+  .btn-primary{ background:var(--accent); color:#14140F; border:1px solid var(--accent); }
+  .btn-primary:hover{ transform:translateY(-2px); background:var(--accent-bright); }
   .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
   .btn-ghost:hover{ border-color:var(--ink-dim); transform:translateY(-2px); }
 
@@ -126,19 +194,27 @@
   .custom-form label{ display:block; font-size:.78rem; color:var(--ink-dim); margin-bottom:6px; }
   .custom-form input, .custom-form select, .custom-form textarea{
     width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink);
-    padding:11px 13px; border-radius:var(--radius); font-family:'IBM Plex Sans', sans-serif; font-size:.9rem;
+    padding:11px 13px; border-radius:var(--radius); font-family:var(--font-body); font-size:.9rem;
   }
   .custom-form textarea{ resize:vertical; min-height:80px; }
-  .custom-form input:focus, .custom-form select:focus, .custom-form textarea:focus{ border-color:var(--brass); outline:none; }
-  .form-status{ font-size:.82rem; color:var(--brass-bright); margin-top:10px; min-height:1.2em; }
+  .custom-form input:focus, .custom-form select:focus, .custom-form textarea:focus{ border-color:var(--accent); outline:none; }
+  .form-status{ font-size:.82rem; color:var(--accent-bright); margin-top:10px; min-height:1.2em; }
 
   footer{ border-top:1px solid var(--line); padding:30px 0; }
   footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
   footer .small{ font-size:.78rem; color:var(--ink-dim); }
 
   @media (max-width: 760px){
+    .nav-inner{ height:56px; padding:0 20px; }
+    .nav-brand{ font-size:1.15rem; }
+    .nav-links{ gap:16px; }
+    .nav-links a{ font-size:.62rem; letter-spacing:.1em; }
+    section{ scroll-margin-top:56px; }
+    .hero{ min-height:calc(100vh - 56px); min-height:calc(100dvh - 56px); }
     .bio-grid{ grid-template-columns:1fr; text-align:center; }
     .photo-frame{ margin:0 auto; }
+    .bio-bullets{ text-align:left; }
+    .credentials{ justify-content:center; }
     .products-grid{ grid-template-columns:1fr; }
     .custom-panel{ grid-template-columns:1fr; padding:28px; }
   }
@@ -146,25 +222,50 @@
 </head>
 <body>
 
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">Shlok Sachdeva<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#store">Programs</a>
+      <a href="#custom">Custom</a>
+    </nav>
+  </div>
+</header>
+
 <main>
 
-  <!-- BIO -->
-  <section class="bio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="bio-grid reveal in">
-        <div class="photo-frame">
-          <!-- Replace with: <img src="photo.jpg" alt="Shlok Sachdeva"> -->
-          <span class="placeholder">PHOTO</span>
+      <div class="hero-content reveal in">
+        <h1>Strength &amp; Performance<br>For Combat Sport <span class="accent">Athletes</span></h1>
+        <p class="hero-sub">Downloadable programs and custom coaching built on 10 years of training fighters, grapplers, and hockey players.</p>
+        <div class="hero-ctas">
+          <a href="#store" class="btn btn-primary">View programs</a>
+          <a href="#custom" class="btn btn-ghost">Request custom program</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="bio" id="about">
+    <div class="wrap">
+      <div class="bio-grid reveal">
+        <div class="photo-frame"><img src="photo.jpg" alt="Coach Shlok Sachdeva"></div>
         <div class="bio-text">
-          <div class="eyebrow">MS · CSCS</div>
-          <h1>Shlok — Strength &amp; Conditioning Coach</h1>
-          <p>I'm a Strength &amp; Conditioning Coach, Black Belt in Brazilian Jiu Jitsu, with experiences in Division 1 Athletics, Semi-Professional (NAHL) Ice Hockey, and most recently U.S Military Performance. Furthermore I'm an active BJJ Coach and have 10 years of experience coaching combat sport athletes. My area of specialty and Master's Dissertation was on the Strength and Conditioning Requirements for high level MMA Fighters.</p>
-          <p style="margin-top:10px;">The programs below are a reflection of that experience — download one, or reach out for something built around you specifically.</p>
-          <div class="credential-strip">
-            <span class="pill">M.S., Exercise &amp; Sport Science</span>
-            <span class="pill">CSCS</span>
-          </div>
+          <div class="credentials">M.S. Exercise Science <span class="sep">·</span> CSCS <span class="sep">·</span> RPR</div>
+          <h2>Coach Shlok Sachdeva</h2>
+          <ul class="bio-bullets">
+            <li>Strength &amp; Conditioning Coach</li>
+            <li>Black Belt in Brazilian Jiu Jitsu</li>
+            <li>Division 1 Athletics, Semi-Professional (NAHL) Ice Hockey, U.S Military Performance</li>
+            <li>Active BJJ Coach — 10 years coaching combat sport athletes</li>
+            <li>Master's Dissertation on S&amp;C Requirements for high level MMA Fighters</li>
+          </ul>
+          <p style="margin-top:14px;">The programs below are a reflection of that experience — download one, or reach out for something built around you specifically.</p>
         </div>
       </div>
     </div>
@@ -245,7 +346,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="small">&copy; <span id="year"></span> Shlok — Strength &amp; Conditioning</span>
+    <span class="small">© <span id="year"></span> Shlok — Strength &amp; Conditioning</span>
     <span class="small mono">MS · CSCS · RPR</span>
   </div>
 </footer>
